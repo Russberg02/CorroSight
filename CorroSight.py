@@ -877,7 +877,7 @@ def display_dataset_results(dataset_name):
             return f'color: {color}; font-weight: {weight};'
         
         st.dataframe(
-            erf_df.style.applymap(highlight_erf, subset=['Critical ERF']),
+            erf_df.style.map(highlight_erf, subset=['Critical ERF']),
             height=300
         )
 
@@ -1111,7 +1111,7 @@ def display_stress_analysis():
             weight = "bold" if factor > 1.0 else "normal"
             return f'color: {color}; font-weight: {weight};'
         
-        styled_df = df_fatigue.style.applymap(highlight_fatigue, 
+        styled_df = df_fatigue.style.map(highlight_fatigue, 
                                             subset=['Goodman Factor', 'Soderberg Factor', 
                                                     'Gerber Factor', 'Morrow Factor', 
                                                     'ASME-Elliptic Factor'])
@@ -1183,7 +1183,13 @@ def create_footer():
                 <p style="margin:0; color:#BBDEFB;">Aflfliation:</p>
                 <p style="margin:0; color:#BBDEF8;">Dr. Adel Aldhahebi(Project Supervisor)</p>
                 <p style="margin:0; color:#BBDEF8;">Russell Spielberg(Project Leader)</p>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top:10px; color:#BBDEFB;">
             © 2026 Pipeline Engineering Solutions | All rights reserved
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
 
 # Main Application
@@ -1219,7 +1225,7 @@ def main():
                 <div class="progress-bar" style="width:30%;"></div>
             </div>
         </div>
-        "", unsafe_allow_html=True)
+        """, unsafe_allow_html=True)
     
     create_references()
     create_footer()
